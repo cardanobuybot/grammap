@@ -464,6 +464,18 @@ export function MenuPanel(props: MenuPanelProps) {
         <Link className="link" href={PAGES.terms[lang]}>
           {t('menu.terms')}
         </Link>
+        <p className="fine" style={{ textAlign: 'center' }}>
+          Made by{' '}
+          <a
+            href="https://cyberdyne-systems-corporation.com"
+            target="_blank"
+            rel="noopener"
+            aria-label="Cyberdyne Systems Corporation"
+            style={{ textDecoration: 'none' }}
+          >
+            🦾
+          </a>
+        </p>
       </div>
     </Sheet>
   );
