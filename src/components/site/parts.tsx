@@ -78,6 +78,18 @@ export function DocFooter({ c, page }: ChromeProps) {
           {c.ui.updated}: <time dateTime={CONTENT_UPDATED}>{updatedOn(c.lang)}</time>
         </p>
       ) : null}
+      <p className="doc__meta">
+        Made by{' '}
+        <a
+          href="https://cyberdyne-systems-corporation.com"
+          target="_blank"
+          rel="noopener"
+          aria-label="Cyberdyne Systems Corporation"
+          style={{ textDecoration: 'none' }}
+        >
+          🦾
+        </a>
+      </p>
     </footer>
   );
 }
