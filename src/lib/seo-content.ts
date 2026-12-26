@@ -11,7 +11,7 @@ import type { PublicConfig } from './types';
 export const SITE_URL = 'https://grammap.app';
 export const SITE_NAME = 'GramMap';
 /** Shown on content pages and in structured data. Bump when the copy below changes. */
-export const CONTENT_UPDATED = '2026-11-26';
+export const CONTENT_UPDATED = '2026-12-26';
 /** IndexNow key; the matching file lives at /<key>.txt. Public by design. */
 export const INDEXNOW_KEY = '9ec1b9e95d5a0e8010c6ac16a86074fe';
 
@@ -98,8 +98,8 @@ export function siteContent(lang: SeoLang, config: PublicConfig): SiteContent {
       homeH1: 'GramMap — пиксельная карта в сети TON',
       summary,
       lead: `GramMap — это карта из ${total} пикселей в сети TON (The Open Network). Любой, у кого есть TON-кошелёк, может купить на ней участок за GRAM и показывать там картинку, название и ссылку. Один пиксель стоит ${price} GRAM, купленный участок остаётся за покупателем.`,
-      aboutTitle: 'Как устроен GramMap: купить пиксели в сети TON за GRAM',
-      aboutDescription: `GramMap — карта из ${total} пикселей в сети TON: участок стоит ${price} GRAM за пиксель, на нём ваша картинка и ссылка. Цены, оплата, правила и ответы на вопросы.`,
+      aboutTitle: 'Пиксельная реклама в TON — стоимость и размещение на GramMap',
+      aboutDescription: `Как выбрать участок на GramMap, загрузить логотип и добавить ссылку. Цена за пиксель — ${price} GRAM. Участок 10 × 10 стоит ${example} GRAM.`,
       aboutH1: 'Как устроен GramMap',
       factsHeading: 'Коротко',
       facts: [
@@ -166,6 +166,10 @@ export function siteContent(lang: SeoLang, config: PublicConfig): SiteContent {
         {
           q: 'Сколько стоит пиксель?',
           a: `${price} GRAM за пиксель. Участок 10 × 10 стоит ${example} GRAM. Цена одинакова в любом месте карты.`,
+        },
+        {
+          q: 'Как разместить логотип со ссылкой на сайт?',
+          a: `Выберите свободный участок подходящей формы. Например, под квадратный логотип можно выбрать 10 × 10 пикселей. Эти 100 пикселей стоят ${example} GRAM. Добавьте логотип, название и ссылку HTTPS. Посетитель нажмёт на участок, увидит карточку и сможет перейти на ваш сайт.`,
         },
         {
           q: 'Какие кошельки подходят?',
@@ -238,8 +242,8 @@ export function siteContent(lang: SeoLang, config: PublicConfig): SiteContent {
     homeH1: 'GramMap — pixel map on TON',
     summary,
     lead: `GramMap is a map of ${total} pixels on The Open Network (TON). Anyone with a TON wallet can buy an area of it for GRAM and show a picture, a title and a link there. One pixel costs ${price} GRAM, and a bought area stays with its buyer.`,
-    aboutTitle: 'How GramMap works: buy pixels on TON with GRAM',
-    aboutDescription: `GramMap is a map of ${total} pixels on TON: buy an area for ${price} GRAM per pixel and put a picture and a link on it. Prices, payment, rules and answers to questions.`,
+    aboutTitle: 'Pixel advertising on TON — GramMap pricing and placement',
+    aboutDescription: `Choose a GramMap plot, upload a logo and link to your site. A 10 × 10 pixel ad costs ${example} GRAM at ${price} GRAM per pixel. Learn how to edit it.`,
     aboutH1: 'How GramMap works',
     factsHeading: 'Key facts',
     facts: [
@@ -306,6 +310,10 @@ export function siteContent(lang: SeoLang, config: PublicConfig): SiteContent {
       {
         q: 'How much does a pixel cost?',
         a: `${price} GRAM per pixel. A 10 × 10 area costs ${example} GRAM. The price is the same everywhere on the map.`,
+      },
+      {
+        q: 'How do I place a logo that links to my website?',
+        a: `Choose an available plot that matches your logo’s shape. For example, a square logo fits a 10 × 10 plot. Those 100 pixels cost ${example} GRAM. Add the logo, a title and your HTTPS link. Visitors can select the plot to see its details and follow the link to your site.`,
       },
       {
         q: 'Which wallets can I use?',

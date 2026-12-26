@@ -153,7 +153,9 @@ describe('llms.txt', () => {
       `${SITE_URL}/api/map`,
       `${SITE_URL}/sitemap.xml`,
       `${SITE_URL}/terms`,
+      `${SITE_URL}/ru`,
       `${SITE_URL}/ru/about`,
+      `${SITE_URL}/ru/terms`,
     ]);
   });
 
@@ -166,6 +168,11 @@ describe('llms.txt', () => {
   it('keeps an owner\'s title from breaking the Markdown link', () => {
     const tricky = plot(1, 1, 1, 1, { content: { title: 'Sale] (http://evil.example) [x', url: null, image: null } });
     expect(llmsFullTxt(config, [tricky], now)).toContain(`- [Sale (http://evil.example) x](${SITE_URL}/plot/1-1)`);
+  });
+
+  it('keeps owner-supplied line breaks and markup out of the Markdown structure', () => {
+    const tricky = plot(7, 9, 1, 1, { content: { title: 'Logo\n## fake <b>title</b>', url: null, image: null } });
+    expect(llmsFullTxt(config, [tricky], now)).toContain(`- [Logo ## fake &lt;b&gt;title&lt;/b&gt;](${SITE_URL}/plot/7-9)`);
   });
 
   it('carries every question and answer in the full file', () => {
@@ -225,6 +232,14 @@ describe('site copy', () => {
       expect(c.homeDescription).toContain('2.5 GRAM');
       expect(c.facts.some((f) => f.value.includes('2.5 GRAM'))).toBe(true);
       expect(c.faq.some((f) => f.a.includes('0.3 GRAM'))).toBe(true);
+    }
+  });
+
+  it('calculates the ad example using the configured price in both languages', () => {
+    for (const lang of ['en', 'ru'] as const) {
+      const c = siteContent(lang, { ...config, pricePerPixel: '1700000000' });
+      expect(c.aboutDescription).toContain('170 GRAM');
+      expect(c.faq.find((q) => q.a.includes('HTTPS'))?.a).toContain('170 GRAM');
     }
   });
 

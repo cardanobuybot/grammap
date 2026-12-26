@@ -180,7 +180,9 @@ export function llmsTxt(config: PublicConfig, plots: readonly Plot[] | null, now
     '## Optional',
     '',
     `- [Terms and privacy](${absolute(PAGES.terms.en)}): what a buyer agrees to and what data the site keeps`,
+    `- [Карта GramMap](${absolute(PAGES.home.ru)}): the map in Russian`,
     `- [Как устроен GramMap](${absolute(PAGES.about.ru)}): the page about GramMap in Russian`,
+    `- [Условия и конфиденциальность](${absolute(PAGES.terms.ru)}): terms and privacy in Russian`,
     '',
   ].join('\n');
 }
@@ -207,8 +209,13 @@ export function llmsFullTxt(config: PublicConfig, plots: readonly Plot[] | null,
   if (latest.length) {
     lines.push('## Latest plots', '');
     for (const p of latest) {
-      // Square brackets in an owner's title would break the Markdown link.
-      const title = p.content!.title.replace(/[\[\]]/g, '');
+      // Keep an owner's text on one line inside its link, even with control characters or HTML.
+      const title = p.content!.title
+        .replace(/[\[\]\\]/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .trim() || p.id;
       lines.push(`- [${title}](${absolute(plotPath(p.id))}): ${p.w} × ${p.h} px at X ${p.x}, Y ${p.y}`);
     }
     lines.push('');
@@ -221,6 +228,9 @@ export function llmsFullTxt(config: PublicConfig, plots: readonly Plot[] | null,
     `- [${c.aboutH1}](${absolute(PAGES.about.en)})`,
     `- [Terms and privacy](${absolute(PAGES.terms.en)})`,
     `- [All plots as JSON](${SITE_URL}/api/map)`,
+    `- [Карта](${absolute(PAGES.home.ru)})`,
+    `- [Как устроен GramMap](${absolute(PAGES.about.ru)})`,
+    `- [Условия и конфиденциальность](${absolute(PAGES.terms.ru)})`,
     '',
   );
   return lines.join('\n');
@@ -254,6 +264,8 @@ export function homeJsonLd(c: SiteContent): Json {
       },
       {
         '@type': 'WebApplication',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        subjectOf: { '@id': `${absolute(PAGES.about[c.lang])}#faq` },
         '@id': `${absolute(PAGES.home[c.lang])}#app`,
         name: SITE_NAME,
         url: absolute(PAGES.home[c.lang]),
@@ -287,6 +299,8 @@ export function aboutJsonLd(c: SiteContent): Json {
       organization(),
       {
         '@type': 'FAQPage',
+        about: { '@id': `${absolute(PAGES.home[c.lang])}#app` },
+        description: c.aboutDescription,
         '@id': `${url}#faq`,
         url,
         name: c.aboutTitle,
